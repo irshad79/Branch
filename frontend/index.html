@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Branch • File explorer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <strong
+        ><svg
+          viewBox="0 0 32 32"
+          width="32"
+          fill="none"
+          stroke="#92edbd"
+          stroke-width="3"
+        >
+          <path d="M8 6v20M8 18Q24 18 24 7" />
+          <circle cx="8" cy="6" r="3" />
+          <circle cx="24" cy="6" r="3" />
+          <circle cx="8" cy="26" r="3" /></svg
+        >Branch</strong
+      ><span>Virtual file explorer</span><small id="status">Connecting</small>
+    </header>
+    <main>
+      <aside>
+        <label>WORKSPACE</label>
+        <div id="tree"></div>
+        <hr />
+        <button id="trash"></button>
+      </aside>
+      <section>
+        <div class="bar">
+          <button id="back" title="Back">←</button
+          ><button id="forward" title="Forward">→</button
+          ><button id="up" title="Parent folder">↑</button>
+          <div id="path"></div>
+        </div>
+        <div class="bar title">
+          <h1 id="title"></h1>
+          <button id="undo">↶ Undo</button
+          ><button id="new" class="primary">＋ New</button>
+        </div>
+        <form id="search">
+          <input
+            id="query"
+            required
+            placeholder="Search this folder by exact name"
+            aria-label="Search this folder"
+          /><button>Search</button>
+        </form>
+        <div id="result" role="status"></div>
+        <div id="files"></div>
+        <div class="bar foot">
+          <span id="count"></span><span>Sorted by name ↑</span>
+        </div>
+      </section>
+      <article>
+        <h2>DSA inspector</h2>
+        <nav id="tabs"></nav>
+        <div id="panel"></div>
+      </article>
+    </main>
+    <dialog>
+      <form id="action">
+        <h2 id="heading"></h2>
+        <div id="fields"></div>
+        <p id="error" role="alert"></p>
+        <div class="bar">
+          <button type="button" id="cancel">Cancel</button
+          ><button class="primary" id="submit">Save</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="toast" role="alert" hidden></div>
+    <script src="script.js"></script>
+  </body>
+</html>
